@@ -130,6 +130,20 @@ func TestAccountContactRelation(t *testing.T) {
 	}
 }
 
+func TestPlatformProfileRelations(t *testing.T) {
+	if !ValidRelationship(Account, "profile_page", SimpleRelation, URL) {
+		t.Error("profile_page should allow Account --SimpleRelation--> URL")
+	}
+	for _, dest := range []AssetType{Account, FQDN, Identifier} {
+		if !ValidRelationship(Account, "username_seed", SimpleRelation, dest) {
+			t.Errorf("username_seed should allow Account --SimpleRelation--> %s", dest)
+		}
+	}
+	if ValidRelationship(Account, "username_seed", SimpleRelation, Organization) {
+		t.Error("username_seed should not allow Account --SimpleRelation--> Organization")
+	}
+}
+
 func TestPackageNamespaceRelations(t *testing.T) {
 	if !ValidRelationship(Account, "package", SimpleRelation, Product) {
 		t.Error("package should allow Account --SimpleRelation--> Product")

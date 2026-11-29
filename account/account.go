@@ -29,6 +29,11 @@ const (
 	// Their unique IDs are "<host>:<handle>", such as "github:owasp".
 	CodeHostOrganization = "code_host_organization"
 	CodeHostUser         = "code_host_user"
+	// PlatformProfile is a public profile on a platform that is not a code
+	// host, such as a social network, a developer community or a package
+	// registry's user page; its unique ID is "<platform>:<handle>", such as
+	// "keybase:owasp". A code-host user found the same way is a CodeHostUser.
+	PlatformProfile = "platform_profile"
 )
 
 // Account represents an account managed by an organization.

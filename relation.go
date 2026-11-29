@@ -45,6 +45,12 @@ var accountRels = map[string]map[RelationType][]AssetType{
 	"repository": {SimpleRelation: {URL}},
 	"website":    {SimpleRelation: {URL}},
 	"member":     {SimpleRelation: {Account}},
+	// A platform account's public profile page, and the asset whose handle
+	// it shares: the in-scope email address, directory or code-host account,
+	// or registered domain the handle was taken from. A shared handle is a
+	// lead, not proof that the same subject holds both.
+	"profile_page":  {SimpleRelation: {URL}},
+	"username_seed": {SimpleRelation: {Account, FQDN, Identifier}},
 	// Contact information published for the account: the maintainers of a
 	// package namespace, a bug-bounty program's website, or the business
 	// name and domain an ad system's sellers.json lists for a seller account.
