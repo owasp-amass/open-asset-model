@@ -98,6 +98,15 @@ func TestOnionLocationServiceRelation(t *testing.T) {
 	}
 }
 
+func TestWebFileURLRelations(t *testing.T) {
+	for label, dest := range map[string]AssetType{"sitemap": URL, "page": URL, "disallowed": URL,
+		"allowed_origin": FQDN} {
+		if !ValidRelationship(URL, label, SimpleRelation, dest) {
+			t.Errorf("%q should allow URL --SimpleRelation--> %s", label, dest)
+		}
+	}
+}
+
 func TestResponseHeaderServiceRelations(t *testing.T) {
 	for label, dest := range map[string]AssetType{"content_source": FQDN, "allowed_origin": FQDN,
 		"report_endpoint": URL} {

@@ -314,6 +314,17 @@ var urlRels = map[string]map[RelationType][]AssetType{
 	// the contacts a security.txt file lists or the owner domain and contact
 	// an ads.txt file names.
 	"contact": {SimpleRelation: {ContactRecord}},
+	// What a site's crawler files name. sitemap: a sitemap the robots.txt at
+	// this URL names, or one the sitemap index at this URL lists. page: a page
+	// the sitemap at this URL lists. disallowed: a path the robots.txt at this
+	// URL asks crawlers not to visit, as a URL on the same origin.
+	"sitemap":    {SimpleRelation: {URL}},
+	"page":       {SimpleRelation: {URL}},
+	"disallowed": {SimpleRelation: {URL}},
+	// A domain the cross-domain policy file at this URL (crossdomain.xml,
+	// clientaccesspolicy.xml) lets load the site's content, mirroring the
+	// service allowed_origin relation.
+	"allowed_origin": {SimpleRelation: {FQDN}},
 }
 
 // GetAssetOutgoingRelations returns the relation types allowed to be used
