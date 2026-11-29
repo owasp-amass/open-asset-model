@@ -278,6 +278,9 @@ var serviceRels = map[string]map[RelationType][]AssetType{
 	"content_source":  {SimpleRelation: {FQDN}},
 	"allowed_origin":  {SimpleRelation: {FQDN}},
 	"report_endpoint": {SimpleRelation: {URL}},
+	// Where the service sends a client instead of answering: the target of
+	// its 3xx redirect (the Location response header).
+	"redirects_to": {SimpleRelation: {URL}},
 }
 
 var storageBucketRels = map[string]map[RelationType][]AssetType{
