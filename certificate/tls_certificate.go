@@ -62,6 +62,10 @@ type TLSCertificate struct {
 	// same public key, and so the same key pair, whatever their serial or key
 	// identifiers: a durable signal that one operator holds both.
 	PublicKeySHA256 string `json:"public_key_sha256,omitempty"`
+	// PublicKeyBits is the size of the certificate's public key in bits:
+	// the RSA modulus length, or the elliptic curve's size (256 for P-256,
+	// 255 for Ed25519). Zero when unknown.
+	PublicKeyBits int `json:"public_key_bits,omitempty"`
 }
 
 // Key implements the Asset interface.

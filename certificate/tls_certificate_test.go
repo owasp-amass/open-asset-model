@@ -5,6 +5,7 @@
 package certificate
 
 import (
+	"strings"
 	"testing"
 
 	model "github.com/owasp-amass/open-asset-model"
@@ -52,5 +53,15 @@ func TestTLSCertificateJSON(t *testing.T) {
 	}
 	if string(json) != expectedJSON {
 		t.Errorf("Expected JSON %s, but got %s", expectedJSON, string(json))
+	}
+}
+
+func TestTLSCertificatePublicKeyBits(t *testing.T) {
+	data, err := TLSCertificate{SerialNumber: "1", PublicKeyBits: 2048}.JSON()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if want := `"public_key_bits":2048`; !strings.Contains(string(data), want) {
+		t.Errorf("JSON %s lacks %s", data, want)
 	}
 }
