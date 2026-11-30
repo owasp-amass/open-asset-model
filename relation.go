@@ -328,6 +328,9 @@ var urlRels = map[string]map[RelationType][]AssetType{
 	// clientaccesspolicy.xml) lets load the site's content, mirroring the
 	// service allowed_origin relation.
 	"allowed_origin": {SimpleRelation: {FQDN}},
+	// A host the well-known file at this URL delegates a service to, such as
+	// the Matrix homeserver a domain's /.well-known/matrix files name.
+	"delegate": {SimpleRelation: {FQDN}},
 }
 
 // GetAssetOutgoingRelations returns the relation types allowed to be used
