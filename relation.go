@@ -331,6 +331,9 @@ var urlRels = map[string]map[RelationType][]AssetType{
 	// A host the well-known file at this URL delegates a service to, such as
 	// the Matrix homeserver a domain's /.well-known/matrix files name.
 	"delegate": {SimpleRelation: {FQDN}},
+	// A site the Digital Asset Links file at this URL lets share the host's
+	// saved sign-in credentials (delegate_permission/common.get_login_creds).
+	"shares_credentials": {SimpleRelation: {FQDN}},
 }
 
 // GetAssetOutgoingRelations returns the relation types allowed to be used
