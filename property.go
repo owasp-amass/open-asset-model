@@ -14,12 +14,13 @@ type Property interface {
 type PropertyType string
 
 const (
-	DNSRecordProperty PropertyType = "DNSRecordProperty"
-	SimpleProperty    PropertyType = "SimpleProperty"
-	SourceProperty    PropertyType = "SourceProperty"
-	VulnProperty      PropertyType = "VulnProperty"
+	DNSRecordProperty    PropertyType = "DNSRecordProperty"
+	HTTPResponseProperty PropertyType = "HTTPResponseProperty"
+	SimpleProperty       PropertyType = "SimpleProperty"
+	SourceProperty       PropertyType = "SourceProperty"
+	VulnProperty         PropertyType = "VulnProperty"
 )
 
 var PropertyList = []PropertyType{
-	DNSRecordProperty, SimpleProperty, SourceProperty, VulnProperty,
+	DNSRecordProperty, HTTPResponseProperty, SimpleProperty, SourceProperty, VulnProperty,
 }
