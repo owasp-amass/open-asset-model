@@ -93,6 +93,7 @@ var domainRecordRels = map[string]map[RelationType][]AssetType{
 	"admin_contact":      {SimpleRelation: {ContactRecord}},
 	"technical_contact":  {SimpleRelation: {ContactRecord}},
 	"billing_contact":    {SimpleRelation: {ContactRecord}},
+	"rdap_url":           {SimpleRelation: {URL}},
 }
 
 var fileRels = map[string]map[RelationType][]AssetType{
