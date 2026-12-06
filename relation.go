@@ -335,6 +335,10 @@ var urlRels = map[string]map[RelationType][]AssetType{
 	// A site the Digital Asset Links file at this URL lets share the host's
 	// saved sign-in credentials (delegate_permission/common.get_login_creds).
 	"shares_credentials": {SimpleRelation: {FQDN}},
+	// Where the page at this URL sends a client instead of answering: the
+	// target of its 3xx redirect (the Location response header), mirroring
+	// the service redirects_to relation.
+	"redirects_to": {SimpleRelation: {URL}},
 }
 
 // GetAssetOutgoingRelations returns the relation types allowed to be used
