@@ -16,7 +16,7 @@ func TestVulnPropertyName(t *testing.T) {
 	sp := VulnProperty{
 		ID:          "CVE-2019-00001",
 		Description: "In macOS before 2.12.6, there is a vulnerability in the RPC...",
-		Source:      "Tenable",
+		DataSource:  "Tenable",
 		Category:    "Firewall",
 		Enumeration: "CVE",
 		Reference:   "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2019-6111",
@@ -32,7 +32,7 @@ func TestVulnPropertyValue(t *testing.T) {
 	sp := VulnProperty{
 		ID:          "CVE-2019-00001",
 		Description: "In macOS before 2.12.6, there is a vulnerability in the RPC...",
-		Source:      "Tenable",
+		DataSource:  "Tenable",
 		Category:    "Firewall",
 		Enumeration: "CVE",
 		Reference:   "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2019-6111",
@@ -53,7 +53,7 @@ func TestVulnProperty(t *testing.T) {
 		sp := VulnProperty{
 			ID:          "CVE-2019-00001",
 			Description: "In macOS before 2.12.6, there is a vulnerability in the RPC...",
-			Source:      "Tenable",
+			DataSource:  "Tenable",
 			Category:    "Firewall",
 			Enumeration: "CVE",
 			Reference:   "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2019-6111",
@@ -61,7 +61,7 @@ func TestVulnProperty(t *testing.T) {
 
 		require.Equal(t, "CVE-2019-00001", sp.ID)
 		require.Equal(t, "In macOS before 2.12.6, there is a vulnerability in the RPC...", sp.Description)
-		require.Equal(t, "Tenable", sp.Source)
+		require.Equal(t, "Tenable", sp.DataSource)
 		require.Equal(t, "Firewall", sp.Category)
 		require.Equal(t, "CVE", sp.Enumeration)
 		require.Equal(t, "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2019-6111", sp.Reference)
@@ -72,7 +72,7 @@ func TestVulnProperty(t *testing.T) {
 		sp := VulnProperty{
 			ID:          "CVE-2019-00001",
 			Description: "foobar",
-			Source:      "Tenable",
+			DataSource:  "Tenable",
 			Category:    "Firewall",
 			Enumeration: "CVE",
 			Reference:   "URL",
@@ -81,6 +81,6 @@ func TestVulnProperty(t *testing.T) {
 		jsonData, err := sp.JSON()
 
 		require.NoError(t, err)
-		require.JSONEq(t, `{"id":"CVE-2019-00001", "desc":"foobar", "source":"Tenable", "category":"Firewall", "enum":"CVE", "ref":"URL"}`, string(jsonData))
+		require.JSONEq(t, `{"id":"CVE-2019-00001", "desc":"foobar", "data_source":"Tenable", "category":"Firewall", "enum":"CVE", "ref":"URL"}`, string(jsonData))
 	})
 }

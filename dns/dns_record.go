@@ -84,10 +84,12 @@ func (r SRVDNSRelation) JSON() ([]byte, error) {
 }
 
 // DNSRecordProperty represents a DNS resource record that does not refer to another asset in the graph.
+// Source names who collected it.
 type DNSRecordProperty struct {
 	PropertyName string   `json:"property_name"`
 	Header       RRHeader `json:"header"`
 	Data         string   `json:"data"`
+	Source       string   `json:"source,omitempty"`
 }
 
 // Name implements the Property interface.

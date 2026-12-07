@@ -24,6 +24,8 @@ import (
 type HTTPResponseProperty struct {
 	Status  int                 `json:"status"`
 	Headers map[string][]string `json:"headers,omitempty"`
+	// Source names who collected the response.
+	Source string `json:"source,omitempty"`
 }
 
 // Name implements the Property interface.

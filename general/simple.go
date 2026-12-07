@@ -30,10 +30,13 @@ func (r SimpleRelation) JSON() ([]byte, error) {
 	return json.Marshal(r)
 }
 
-// SimpleProperty represents a simple property in the graph.
+// SimpleProperty represents a simple property in the graph. Source names
+// who collected it (a data source, or a contributor); a property with no
+// Source is one whose collector was not recorded.
 type SimpleProperty struct {
 	PropertyName  string `json:"property_name"`
 	PropertyValue string `json:"property_value"`
+	Source        string `json:"source,omitempty"`
 }
 
 // Name implements the Property interface.

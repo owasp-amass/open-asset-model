@@ -10,14 +10,17 @@ import (
 	model "github.com/owasp-amass/open-asset-model"
 )
 
-// VulnProperty represents a simple property in the graph.
+// VulnProperty represents a vulnerability in the graph. DataSource is the
+// vulnerability's own data source (a database or a scanner, such as NVD);
+// Source names who collected the property, as on every other property.
 type VulnProperty struct {
 	ID          string `json:"id"`
 	Description string `json:"desc"`
-	Source      string `json:"source"`
+	DataSource  string `json:"data_source"`
 	Category    string `json:"category"`
 	Enumeration string `json:"enum"`
 	Reference   string `json:"ref"`
+	Source      string `json:"source,omitempty"`
 }
 
 // Name implements the Property interface.
