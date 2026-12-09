@@ -147,11 +147,16 @@ var fqdnRels = map[string]map[RelationType][]AssetType{
 	// The zone administrator's mailbox from the domain's SOA record (RNAME),
 	// as an email Identifier.
 	"soa_rname": {SimpleRelation: {Identifier}},
-	// Identity-fabric relations: the domain's identity tenant (an Entra tenant
-	// GUID or Okta org, as an Identifier) and the sibling domains that share the
-	// same tenant federation trust.
-	"identity_tenant": {SimpleRelation: {Identifier}},
-	"federated_with":  {SimpleRelation: {FQDN}},
+	// The sibling domains that share the domain's identity tenant federation
+	// trust.
+	"federated_with": {SimpleRelation: {FQDN}},
+	// An account identifier the domain publishes, as an Identifier whose type
+	// says which: its identity tenant (an Entra tenant GUID or an Okta org), a
+	// site-verification token, the ACME account its CAA policy binds issuance
+	// to, or its customer account at a mail or DMARC reporting service named
+	// in a CNAME, SPF or DMARC record. Domains that name one account were set
+	// up by its holder.
+	"account_id": {SimpleRelation: {Identifier}},
 	// The host the domain's users sign in at (a federation server, or an
 	// identity provider's tenant host such as an Okta or Auth0 name), and a
 	// certificate the host's federation metadata names for signing tokens.

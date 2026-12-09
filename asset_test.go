@@ -178,6 +178,9 @@ func TestSOAAndSPFRangeRelations(t *testing.T) {
 	if !ValidRelationship(FQDN, "soa_rname", SimpleRelation, Identifier) {
 		t.Error("soa_rname should allow FQDN --SimpleRelation--> Identifier")
 	}
+	if !ValidRelationship(FQDN, "account_id", SimpleRelation, Identifier) {
+		t.Error("account_id should allow FQDN --SimpleRelation--> Identifier")
+	}
 	for _, dest := range []AssetType{FQDN, Netblock, IPAddress} {
 		if !ValidRelationship(FQDN, "spf_authorizes", SimpleRelation, dest) {
 			t.Errorf("spf_authorizes should allow FQDN --SimpleRelation--> %s", dest)
