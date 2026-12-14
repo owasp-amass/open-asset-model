@@ -287,6 +287,12 @@ var serviceRels = map[string]map[RelationType][]AssetType{
 	// Where the service sends a client instead of answering: the target of
 	// its 3xx redirect (the Location response header).
 	"redirects_to": {SimpleRelation: {URL}},
+	// Names the service gives for itself in its own protocol, such as the
+	// target information of an NTLM challenge. hostname: the DNS name of
+	// the host it runs on. domain: the DNS domain the host belongs to,
+	// or the forest that domain is in.
+	"hostname": {SimpleRelation: {FQDN}},
+	"domain":   {SimpleRelation: {FQDN}},
 }
 
 var storageBucketRels = map[string]map[RelationType][]AssetType{

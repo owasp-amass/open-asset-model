@@ -116,6 +116,18 @@ func TestResponseHeaderServiceRelations(t *testing.T) {
 	}
 }
 
+// A service names its own host and domain.
+func TestServiceSelfNameRelations(t *testing.T) {
+	for _, label := range []string{"hostname", "domain"} {
+		if !ValidRelationship(Service, label, SimpleRelation, FQDN) {
+			t.Errorf("%q should allow Service --SimpleRelation--> FQDN", label)
+		}
+		if ValidRelationship(Service, label, SimpleRelation, IPAddress) {
+			t.Errorf("%q should not allow Service --SimpleRelation--> IPAddress", label)
+		}
+	}
+}
+
 func TestBugBountyProgramRelations(t *testing.T) {
 	for _, dest := range []AssetType{FQDN, Netblock, URL} {
 		if !ValidRelationship(Account, "in_scope", SimpleRelation, dest) {
