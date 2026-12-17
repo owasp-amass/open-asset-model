@@ -27,6 +27,7 @@ import (
 // It should support relationships such as the following:
 // - A street address at the position (StreetAddress --geolocation--> GeoLocation)
 // - An IP address geolocated to it (IPAddress --geolocation--> GeoLocation)
+// - An organization's headquarters (Organization --hq_location--> GeoLocation)
 // - A file that records it (File --contains--> GeoLocation)
 type GeoLocation struct {
 	Latitude  float64 `json:"latitude"`

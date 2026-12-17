@@ -73,6 +73,10 @@ var autonomousSystemRels = map[string]map[RelationType][]AssetType{
 	// interconnection database (PeeringDB): the organization running it, its
 	// website and address.
 	"contact": {SimpleRelation: {ContactRecord}},
+	// A facility (a data centre or colocation site) the network is present
+	// at, as an interconnection database lists it: the facility's record,
+	// with its address and position and the organization operating it.
+	"facility": {SimpleRelation: {ContactRecord}},
 }
 
 var contactRecordRels = map[string]map[RelationType][]AssetType{
@@ -223,9 +227,12 @@ var netblockRels = map[string]map[RelationType][]AssetType{
 }
 
 var orgRels = map[string]map[RelationType][]AssetType{
-	"id":                   {SimpleRelation: {Identifier}},
-	"legal_address":        {SimpleRelation: {StreetAddress}},
-	"hq_address":           {SimpleRelation: {StreetAddress}},
+	"id":            {SimpleRelation: {Identifier}},
+	"legal_address": {SimpleRelation: {StreetAddress}},
+	"hq_address":    {SimpleRelation: {StreetAddress}},
+	// Where the organization's headquarters are, when a source gives the
+	// position without a street address (a knowledge base's coordinates).
+	"hq_location":          {SimpleRelation: {GeoLocation}},
 	"street_address":       {SimpleRelation: {StreetAddress}},
 	"subsidiary":           {SimpleRelation: {Organization}},
 	"org_unit":             {SimpleRelation: {Organization}},

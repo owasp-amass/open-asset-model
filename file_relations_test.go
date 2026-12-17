@@ -42,8 +42,8 @@ func TestFileRelations(t *testing.T) {
 }
 
 // Positions are reached from what is at them: a street address, an IP
-// address's geolocation, a file that records one. A GeoLocation points
-// nowhere.
+// address's geolocation, a file that records one, an organization's
+// headquarters. A GeoLocation points nowhere.
 func TestGeoLocationRelations(t *testing.T) {
 	for _, src := range []AssetType{StreetAddress, IPAddress} {
 		if !ValidRelationship(src, "geolocation", SimpleRelation, GeoLocation) {
@@ -52,6 +52,12 @@ func TestGeoLocationRelations(t *testing.T) {
 	}
 	if !ValidRelationship(File, "contains", SimpleRelation, GeoLocation) {
 		t.Error("File --contains--> GeoLocation is not valid")
+	}
+	if !ValidRelationship(Organization, "hq_location", SimpleRelation, GeoLocation) {
+		t.Error("Organization --hq_location--> GeoLocation is not valid")
+	}
+	if ValidRelationship(Organization, "geolocation", SimpleRelation, GeoLocation) {
+		t.Error("an organization's position is its headquarters': hq_location, not geolocation")
 	}
 	if rels := GetAssetOutgoingRelations(GeoLocation); len(rels) != 0 {
 		t.Errorf("GeoLocation has outgoing relations %v", rels)
@@ -75,5 +81,18 @@ func TestStreetAddressRelations(t *testing.T) {
 		if !ValidRelationship(Organization, role, SimpleRelation, StreetAddress) {
 			t.Errorf("Organization --%s--> StreetAddress is not valid", role)
 		}
+	}
+}
+
+// A network points at the facilities it is present at (facility) apart from
+// the operator record it keeps about itself (contact).
+func TestAutonomousSystemFacilities(t *testing.T) {
+	for _, label := range []string{"contact", "facility"} {
+		if !ValidRelationship(AutonomousSystem, label, SimpleRelation, ContactRecord) {
+			t.Errorf("AutonomousSystem --%s--> ContactRecord is not valid", label)
+		}
+	}
+	if ValidRelationship(AutonomousSystem, "facility", SimpleRelation, Organization) {
+		t.Error("a facility is its record, not its operator")
 	}
 }
