@@ -357,6 +357,10 @@ var urlRels = map[string]map[RelationType][]AssetType{
 	// target of its 3xx redirect (the Location response header), mirroring
 	// the service redirects_to relation.
 	"redirects_to": {SimpleRelation: {URL}},
+	// A third party the page at this URL names as processing data on the
+	// publisher's behalf: a vendor its subprocessor list names, or a service
+	// its status page shows as a third-party component.
+	"subprocessor": {SimpleRelation: {Organization}},
 }
 
 // GetAssetOutgoingRelations returns the relation types allowed to be used

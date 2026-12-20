@@ -116,6 +116,22 @@ func TestResponseHeaderServiceRelations(t *testing.T) {
 	}
 }
 
+// A page names the third parties that process data on its publisher's
+// behalf, and only as organizations.
+func TestSubprocessorURLRelation(t *testing.T) {
+	if !ValidRelationship(URL, "subprocessor", SimpleRelation, Organization) {
+		t.Error("subprocessor should allow URL --SimpleRelation--> Organization")
+	}
+	for _, dest := range []AssetType{FQDN, URL, Person} {
+		if ValidRelationship(URL, "subprocessor", SimpleRelation, dest) {
+			t.Errorf("subprocessor should not allow URL --SimpleRelation--> %s", dest)
+		}
+	}
+	if ValidRelationship(Organization, "subprocessor", SimpleRelation, Organization) {
+		t.Error("subprocessor is a relation of the page, not of the organization")
+	}
+}
+
 // A service names its own host and domain.
 func TestServiceSelfNameRelations(t *testing.T) {
 	for _, label := range []string{"hostname", "domain"} {
