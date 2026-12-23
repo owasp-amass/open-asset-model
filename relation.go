@@ -31,9 +31,8 @@ var RelationList = []RelationType{
 var accountRels = map[string]map[RelationType][]AssetType{
 	"id":   {SimpleRelation: {Identifier}},
 	"user": {SimpleRelation: {Person, Organization}},
-	// A bug-bounty program's published page and the assets its scope lists.
-	"program_page": {SimpleRelation: {URL}},
-	"in_scope":     {SimpleRelation: {FQDN, Netblock, URL}},
+	// The assets a bug-bounty program's scope lists.
+	"in_scope": {SimpleRelation: {FQDN, Netblock, URL}},
 	// A package registry namespace's published packages, and the domain the
 	// namespace or code-host organization is tied to: the domain a Maven
 	// groupId names, the domain of the email addresses that maintain an npm
@@ -45,12 +44,13 @@ var accountRels = map[string]map[RelationType][]AssetType{
 	"repository": {SimpleRelation: {URL}},
 	"website":    {SimpleRelation: {URL}},
 	"member":     {SimpleRelation: {Account}},
-	// A platform account's public profile page, and the asset whose handle
-	// it shares: the in-scope email address, directory or code-host account,
-	// or registered domain the handle was taken from. A shared handle is a
-	// lead, not proof that the same subject holds both.
-	"profile_page":  {SimpleRelation: {URL}},
-	"username_seed": {SimpleRelation: {Account, FQDN, Identifier}},
+	// The account's own page on its platform: a profile, or a bug-bounty
+	// program's page.
+	"profile_page": {SimpleRelation: {URL}},
+	// Another holder of the account's handle: an email address, another
+	// account, or a registered domain the handle is the name of. A shared
+	// handle is a lead, not proof that the same subject holds both.
+	"shares_username": {SimpleRelation: {Account, FQDN, Identifier}},
 	// Contact information published for the account: the maintainers of a
 	// package namespace, a bug-bounty program's website, or the business
 	// name and domain an ad system's sellers.json lists for a seller account.
@@ -58,12 +58,12 @@ var accountRels = map[string]map[RelationType][]AssetType{
 }
 
 var autnumRecordRels = map[string]map[RelationType][]AssetType{
-	"whois_server":      {SimpleRelation: {FQDN}},
-	"registrant":        {SimpleRelation: {ContactRecord}},
-	"admin_contact":     {SimpleRelation: {ContactRecord}},
-	"abuse_contact":     {SimpleRelation: {ContactRecord}},
-	"technical_contact": {SimpleRelation: {ContactRecord}},
-	"rdap_url":          {SimpleRelation: {URL}},
+	"whois_server":       {SimpleRelation: {FQDN}},
+	"registrant_contact": {SimpleRelation: {ContactRecord}},
+	"admin_contact":      {SimpleRelation: {ContactRecord}},
+	"abuse_contact":      {SimpleRelation: {ContactRecord}},
+	"technical_contact":  {SimpleRelation: {ContactRecord}},
+	"rdap_url":           {SimpleRelation: {URL}},
 }
 
 var autonomousSystemRels = map[string]map[RelationType][]AssetType{
@@ -77,6 +77,12 @@ var autonomousSystemRels = map[string]map[RelationType][]AssetType{
 	// at, as an interconnection database lists it: the facility's record,
 	// with its address and position and the organization operating it.
 	"facility": {SimpleRelation: {ContactRecord}},
+}
+
+var cloudResourceRels = map[string]map[RelationType][]AssetType{
+	// The cloud provider that operates the resource, as a netblock's and a
+	// service's provider.
+	"provider": {SimpleRelation: {Organization}},
 }
 
 var contactRecordRels = map[string]map[RelationType][]AssetType{
@@ -143,17 +149,14 @@ var fqdnRels = map[string]map[RelationType][]AssetType{
 	"verified_for": {SimpleRelation: {Organization, Service}},
 	// A domain's published mail policy names other domains: its SPF record
 	// authorizes a domain's senders (include:/redirect=), and its DMARC record
-	// sends reports to a domain (rua/ruf mailto). The raw policy stays in the
+	// has reports sent to a domain (rua/ruf mailto). The raw policy stays in the
 	// TXT record; these edges make the references pivotable. An SPF record's
 	// ip4:/ip6: terms authorize address ranges and single addresses.
-	"spf_authorizes":   {SimpleRelation: {FQDN, Netblock, IPAddress}},
-	"dmarc_reports_to": {SimpleRelation: {FQDN}},
+	"spf_authorizes": {SimpleRelation: {FQDN, Netblock, IPAddress}},
+	"reports_to":     {SimpleRelation: {FQDN}},
 	// The zone administrator's mailbox from the domain's SOA record (RNAME),
 	// as an email Identifier.
 	"soa_rname": {SimpleRelation: {Identifier}},
-	// The sibling domains that share the domain's identity tenant federation
-	// trust.
-	"federated_with": {SimpleRelation: {FQDN}},
 	// An account identifier the domain publishes, as an Identifier whose type
 	// says which: its identity tenant (an Entra tenant GUID or an Okta org), a
 	// site-verification token, the ACME account its CAA policy binds issuance
@@ -166,9 +169,10 @@ var fqdnRels = map[string]map[RelationType][]AssetType{
 	// certificate the host's federation metadata names for signing tokens.
 	"identity_provider":   {SimpleRelation: {FQDN}},
 	"signing_certificate": {SimpleRelation: {TLSCertificate}},
-	// An object-storage bucket this name resolves to (an S3/GCS/Azure Blob
-	// host), so a controlled name and the bucket it reaches are one hop apart.
-	"bucket": {SimpleRelation: {StorageBucket}},
+	// A named resource at a cloud provider this name addresses, such as an
+	// object-storage bucket (an S3, GCS or Azure Blob host), so a controlled
+	// name and the resource it reaches are one hop apart.
+	"cloud_resource": {SimpleRelation: {CloudResource}},
 }
 
 var fundsTransferRels = map[string]map[RelationType][]AssetType{
@@ -179,8 +183,9 @@ var fundsTransferRels = map[string]map[RelationType][]AssetType{
 }
 
 var identifierRels = map[string]map[RelationType][]AssetType{
-	// The cloud account an access key ID belongs to.
-	"cloud_account":       {SimpleRelation: {Identifier}},
+	// The account the identifier belongs to, such as the cloud account of an
+	// access key ID. The destination's id_type says which kind of account.
+	"account_id":          {SimpleRelation: {Identifier}},
 	"registration_agency": {SimpleRelation: {ContactRecord}},
 	"issuing_authority":   {SimpleRelation: {ContactRecord}},
 	"issuing_agent":       {SimpleRelation: {ContactRecord}},
@@ -196,12 +201,12 @@ var ipRels = map[string]map[RelationType][]AssetType{
 }
 
 var ipnetRecordRels = map[string]map[RelationType][]AssetType{
-	"whois_server":      {SimpleRelation: {FQDN}},
-	"registrant":        {SimpleRelation: {ContactRecord}},
-	"admin_contact":     {SimpleRelation: {ContactRecord}},
-	"abuse_contact":     {SimpleRelation: {ContactRecord}},
-	"technical_contact": {SimpleRelation: {ContactRecord}},
-	"rdap_url":          {SimpleRelation: {URL}},
+	"whois_server":       {SimpleRelation: {FQDN}},
+	"registrant_contact": {SimpleRelation: {ContactRecord}},
+	"admin_contact":      {SimpleRelation: {ContactRecord}},
+	"abuse_contact":      {SimpleRelation: {ContactRecord}},
+	"technical_contact":  {SimpleRelation: {ContactRecord}},
+	"rdap_url":           {SimpleRelation: {URL}},
 }
 
 var streetAddressRels = map[string]map[RelationType][]AssetType{
@@ -287,10 +292,10 @@ var serviceRels = map[string]map[RelationType][]AssetType{
 	// Content-Security-Policy lets it load scripts, frames, connections or
 	// other content from. allowed_origin: an origin its CORS
 	// Access-Control-Allow-Origin or CSP frame-ancestors lets call or embed
-	// it. report_endpoint: where it sends CSP, NEL and other browser reports.
-	"content_source":  {SimpleRelation: {FQDN}},
-	"allowed_origin":  {SimpleRelation: {FQDN}},
-	"report_endpoint": {SimpleRelation: {URL}},
+	// it. reports_to: where it sends CSP, NEL and other browser reports.
+	"content_source": {SimpleRelation: {FQDN}},
+	"allowed_origin": {SimpleRelation: {FQDN}},
+	"reports_to":     {SimpleRelation: {URL}},
 	// Where the service sends a client instead of answering: the target of
 	// its 3xx redirect (the Location response header).
 	"redirects_to": {SimpleRelation: {URL}},
@@ -300,12 +305,6 @@ var serviceRels = map[string]map[RelationType][]AssetType{
 	// or the forest that domain is in.
 	"hostname": {SimpleRelation: {FQDN}},
 	"domain":   {SimpleRelation: {FQDN}},
-}
-
-var storageBucketRels = map[string]map[RelationType][]AssetType{
-	// The cloud provider that operates the bucket's namespace. Uses the same
-	// "provider" convention as netblock.
-	"provider": {SimpleRelation: {Organization}},
 }
 
 var tlscertRels = map[string]map[RelationType][]AssetType{
@@ -416,6 +415,8 @@ func assetTypeRelations(atype AssetType) map[string]map[RelationType][]AssetType
 		relations = autnumRecordRels
 	case AutonomousSystem:
 		relations = autonomousSystemRels
+	case CloudResource:
+		relations = cloudResourceRels
 	case ContactRecord:
 		relations = contactRecordRels
 	case DomainRecord:
@@ -448,8 +449,6 @@ func assetTypeRelations(atype AssetType) map[string]map[RelationType][]AssetType
 		relations = productReleaseRels
 	case Service:
 		relations = serviceRels
-	case StorageBucket:
-		relations = storageBucketRels
 	case StreetAddress:
 		relations = streetAddressRels
 	case TLSCertificate:

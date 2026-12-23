@@ -42,10 +42,9 @@ func TestStreetAddressJSON(t *testing.T) {
 		Province:       "Anyregion",
 		Country:        "US",
 		PostalCode:     "12345",
-		GLN:            1234567890123,
 	}
 
-	expectedJSON := `{"address":"123 Main St","building":"Building A","building_number":"123","street_name":"Main St","unit":"Apt 1","po_box":"P.O. Box 145","city":"Anytown","locality":"Anytown","province":"Anyregion","country":"US","postal_code":"12345","gln":1234567890123}`
+	expectedJSON := `{"address":"123 Main St","building":"Building A","building_number":"123","street_name":"Main St","unit":"Apt 1","po_box":"P.O. Box 145","city":"Anytown","locality":"Anytown","province":"Anyregion","country":"US","postal_code":"12345"}`
 
 	jsonData, err := loc.JSON()
 	if err != nil {

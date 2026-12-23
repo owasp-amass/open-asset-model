@@ -75,8 +75,8 @@ type Identifier struct {
 	UniqueID       string `json:"unique_id"`
 	ID             string `json:"id"`
 	Type           string `json:"id_type"`
-	CreationDate   string `json:"creation_date,omitempty"`
-	UpdatedDate    string `json:"update_date,omitempty"`
+	CreatedDate    string `json:"created_date,omitempty"`
+	UpdatedDate    string `json:"updated_date,omitempty"`
 	ExpirationDate string `json:"expiration_date,omitempty"`
 	Status         string `json:"status,omitempty"`
 }

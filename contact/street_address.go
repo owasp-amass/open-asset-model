@@ -26,7 +26,6 @@ type StreetAddress struct {
 	Province       string `json:"province,omitempty"`
 	Country        string `json:"country,omitempty"`
 	PostalCode     string `json:"postal_code,omitempty"`
-	GLN            int    `json:"gln,omitempty"`
 }
 
 // Key implements the Asset interface.

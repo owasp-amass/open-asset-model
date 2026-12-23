@@ -26,8 +26,13 @@ type Phone struct {
 	Ext           string `json:"ext,omitempty"`
 }
 
-// Key implements the Asset interface.
+// Key implements the Asset interface. A phone is its number in E.164 format,
+// however it was written and whatever its extension; the written form stands
+// in only when that is unknown.
 func (p Phone) Key() string {
+	if p.E164 != "" {
+		return p.E164
+	}
 	return p.Raw
 }
 

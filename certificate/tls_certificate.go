@@ -6,6 +6,7 @@ package certificate
 
 import (
 	"encoding/json"
+	"strings"
 
 	model "github.com/owasp-amass/open-asset-model"
 )
@@ -68,9 +69,13 @@ type TLSCertificate struct {
 	PublicKeyBits int `json:"public_key_bits,omitempty"`
 }
 
-// Key implements the Asset interface.
+// Key implements the Asset interface. A serial number is unique only among
+// the certificates of one issuer (RFC 5280, section 4.1.2.2), and self-signed
+// certificates often use 0 or 1, so the key is the serial number with the
+// issuer's common name, the issuer's key identifier and the certificate's own.
 func (t TLSCertificate) Key() string {
-	return t.SerialNumber
+	return strings.Join([]string{t.SerialNumber, strings.ToLower(t.IssuerCommonName),
+		strings.ToLower(t.AuthorityKeyID), strings.ToLower(t.SubjectKeyID)}, "|")
 }
 
 // AssetType implements the Asset interface.

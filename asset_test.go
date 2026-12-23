@@ -45,7 +45,7 @@ func TestAssetTypeConstants(t *testing.T) {
 		Product,
 		ProductRelease,
 		Service,
-		StorageBucket,
+		CloudResource,
 		StreetAddress,
 		TLSCertificate,
 		URL,
@@ -71,7 +71,7 @@ func TestAssetTypeConstants(t *testing.T) {
 		"Product",
 		"ProductRelease",
 		"Service",
-		"StorageBucket",
+		"CloudResource",
 		"StreetAddress",
 		"TLSCertificate",
 		"URL",
@@ -109,7 +109,7 @@ func TestWebFileURLRelations(t *testing.T) {
 
 func TestResponseHeaderServiceRelations(t *testing.T) {
 	for label, dest := range map[string]AssetType{"content_source": FQDN, "allowed_origin": FQDN,
-		"report_endpoint": URL, "redirects_to": URL} {
+		"reports_to": URL, "redirects_to": URL} {
 		if !ValidRelationship(Service, label, SimpleRelation, dest) {
 			t.Errorf("%q should allow Service --SimpleRelation--> %s", label, dest)
 		}
@@ -150,8 +150,8 @@ func TestBugBountyProgramRelations(t *testing.T) {
 			t.Errorf("in_scope should allow Account --SimpleRelation--> %s", dest)
 		}
 	}
-	if !ValidRelationship(Account, "program_page", SimpleRelation, URL) {
-		t.Error("program_page should allow Account --SimpleRelation--> URL")
+	if !ValidRelationship(Account, "profile_page", SimpleRelation, URL) {
+		t.Error("profile_page should allow Account --SimpleRelation--> URL")
 	}
 }
 
@@ -172,12 +172,12 @@ func TestPlatformProfileRelations(t *testing.T) {
 		t.Error("profile_page should allow Account --SimpleRelation--> URL")
 	}
 	for _, dest := range []AssetType{Account, FQDN, Identifier} {
-		if !ValidRelationship(Account, "username_seed", SimpleRelation, dest) {
-			t.Errorf("username_seed should allow Account --SimpleRelation--> %s", dest)
+		if !ValidRelationship(Account, "shares_username", SimpleRelation, dest) {
+			t.Errorf("shares_username should allow Account --SimpleRelation--> %s", dest)
 		}
 	}
-	if ValidRelationship(Account, "username_seed", SimpleRelation, Organization) {
-		t.Error("username_seed should not allow Account --SimpleRelation--> Organization")
+	if ValidRelationship(Account, "shares_username", SimpleRelation, Organization) {
+		t.Error("shares_username should not allow Account --SimpleRelation--> Organization")
 	}
 }
 

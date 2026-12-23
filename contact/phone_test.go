@@ -13,11 +13,13 @@ import (
 )
 
 func TestPhoneKey(t *testing.T) {
-	want := "12345556666"
-	p := Phone{Raw: want}
-
-	if got := p.Key(); got != want {
-		t.Errorf("Phone.Key() = %v, want %v", got, want)
+	for want, p := range map[string]Phone{
+		"13155550100":  {Raw: "13155550100"},
+		"+13155550100": {Raw: "(315) 555-0100 Ext. 12", E164: "+13155550100", Ext: "12"},
+	} {
+		if got := p.Key(); got != want {
+			t.Errorf("Phone.Key() = %v, want %v", got, want)
+		}
 	}
 }
 

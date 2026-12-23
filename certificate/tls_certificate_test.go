@@ -12,11 +12,17 @@ import (
 )
 
 func TestTLSCertificateKey(t *testing.T) {
-	want := "12345"
-	cert := TLSCertificate{SerialNumber: want}
+	cert := TLSCertificate{SerialNumber: "01", IssuerCommonName: "Acme Issuing CA", AuthorityKeyID: "AA:01",
+		SubjectKeyID: "BB:02"}
 
-	if got := cert.Key(); got != want {
+	if got, want := cert.Key(), "01|acme issuing ca|aa:01|bb:02"; got != want {
 		t.Errorf("TLSCertificate.Key() = %v, want %v", got, want)
+	}
+
+	other := cert
+	other.IssuerCommonName = "Other Issuing CA"
+	if other.Key() == cert.Key() {
+		t.Error("certificates of two issuers with one serial number share a key")
 	}
 }
 

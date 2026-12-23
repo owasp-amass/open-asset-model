@@ -16,6 +16,7 @@ const (
 	Account          AssetType = "Account"
 	AutnumRecord     AssetType = "AutnumRecord"
 	AutonomousSystem AssetType = "AutonomousSystem"
+	CloudResource    AssetType = "CloudResource"
 	ContactRecord    AssetType = "ContactRecord"
 	DomainRecord     AssetType = "DomainRecord"
 	File             AssetType = "File"
@@ -32,14 +33,13 @@ const (
 	Product          AssetType = "Product"
 	ProductRelease   AssetType = "ProductRelease"
 	Service          AssetType = "Service"
-	StorageBucket    AssetType = "StorageBucket"
 	StreetAddress    AssetType = "StreetAddress"
 	TLSCertificate   AssetType = "TLSCertificate"
 	URL              AssetType = "URL"
 )
 
 var AssetList = []AssetType{
-	Account, AutnumRecord, AutonomousSystem, ContactRecord, DomainRecord, File, FQDN, FundsTransfer,
-	GeoLocation, Identifier, IPAddress, IPNetRecord, Netblock, Organization, Person, Phone,
-	Product, ProductRelease, Service, StorageBucket, StreetAddress, TLSCertificate, URL,
+	Account, AutnumRecord, AutonomousSystem, CloudResource, ContactRecord, DomainRecord, File, FQDN,
+	FundsTransfer, GeoLocation, Identifier, IPAddress, IPNetRecord, Netblock, Organization, Person,
+	Phone, Product, ProductRelease, Service, StreetAddress, TLSCertificate, URL,
 }
