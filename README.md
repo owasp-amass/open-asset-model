@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/images/oam_banner.png" alt="Open Asset Model: one shared language for the attack surface" width="720">
+</p>
+
 # Open Asset Model
 
 [![Go Reference](https://pkg.go.dev/badge/github.com/owasp-amass/open-asset-model.svg)](https://pkg.go.dev/github.com/owasp-amass/open-asset-model)
