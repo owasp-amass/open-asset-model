@@ -210,6 +210,8 @@
      "note": "An AS a valid RPKI ROA authorizes to announce the netblock. Only the holder of the space can sign a ROA, so it ties the space to the AS's operator; a provider can sign one naming a customer's AS."},
     {"source": "Organization", "label": "account", "relation_type": "SimpleRelation", "destination": "Account", "attribution": "controls", "purpose": "identity",
      "note": "An account held by the organization."},
+    {"source": "Organization", "label": "affiliate", "relation_type": "SimpleRelation", "destination": "Organization", "attribution": "attribute", "purpose": "corporate",
+     "note": "A separate organization with a lasting tie to the source, such as a university's foundation or alumni association; neither controls the other, and the tie reads the same in both directions."},
     {"source": "Organization", "label": "funding_source", "relation_type": "SimpleRelation", "destination": "Organization", "attribution": "attribute", "purpose": "financial",
      "note": "An investor or funder; funding does not by itself establish control or ownership."},
     {"source": "Organization", "label": "funding_source", "relation_type": "SimpleRelation", "destination": "Person", "attribution": "attribute", "purpose": "financial",

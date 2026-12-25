@@ -237,10 +237,13 @@ var orgRels = map[string]map[RelationType][]AssetType{
 	"hq_address":    {SimpleRelation: {StreetAddress}},
 	// Where the organization's headquarters are, when a source gives the
 	// position without a street address (a knowledge base's coordinates).
-	"hq_location":          {SimpleRelation: {GeoLocation}},
-	"street_address":       {SimpleRelation: {StreetAddress}},
-	"subsidiary":           {SimpleRelation: {Organization}},
-	"org_unit":             {SimpleRelation: {Organization}},
+	"hq_location":    {SimpleRelation: {GeoLocation}},
+	"street_address": {SimpleRelation: {StreetAddress}},
+	"subsidiary":     {SimpleRelation: {Organization}},
+	"org_unit":       {SimpleRelation: {Organization}},
+	// A separate organization with a lasting tie to this one and no control
+	// either way, such as a university's foundation.
+	"affiliate":            {SimpleRelation: {Organization}},
 	"account":              {SimpleRelation: {Account}},
 	"member":               {SimpleRelation: {Person}},
 	"website":              {SimpleRelation: {URL}},

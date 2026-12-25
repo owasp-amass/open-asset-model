@@ -41,7 +41,7 @@ them in one graph, so you can follow the paths between them.
 ## What it defines
 
 - **23 asset types**, each with a key that identifies it.
-- **170 relationships** between them, under 94 labels, such as
+- **171 relationships** between them, under 95 labels, such as
   `FQDN --dns_record--> IPAddress`.
 - **5 kinds of property** for what is known about an asset or a relationship,
   such as which data source reported it and how much that source is trusted.
