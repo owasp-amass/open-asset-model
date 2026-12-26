@@ -140,7 +140,7 @@ var fqdnRels = map[string]map[RelationType][]AssetType{
 	"discloses": {SimpleRelation: {Identifier}},
 	"port":      {PortRelation: {Service}},
 	"dns_record": {
-		BasicDNSRelation: {FQDN, IPAddress},
+		BasicDNSRelation: {FQDN, IPAddress, Identifier},
 		PrefDNSRelation:  {FQDN},
 		SRVDNSRelation:   {FQDN},
 	},
@@ -321,6 +321,7 @@ var tlscertRels = map[string]map[RelationType][]AssetType{
 	"issuing_certificate":     {SimpleRelation: {TLSCertificate}},
 	"issuing_certificate_url": {SimpleRelation: {URL}},
 	"ocsp_server":             {SimpleRelation: {URL}},
+	"certificate_authority":   {SimpleRelation: {Organization}},
 }
 
 var urlRels = map[string]map[RelationType][]AssetType{
